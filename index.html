@@ -1,194 +1,471 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pelacak Gula Harian</title>
+  <title>SugarWise — Nature Pixel Sugar Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="page-wrapper">
-    <header class="top-header">
-      <div>
-        <h1>Pelacak Gula Harian</h1>
-        <p class="subtitle">Kurangi konsumsi gula secara bertahap tanpa tekanan mendadak.</p>
+  <div class="world-wrap">
+    <!-- Top Pixel Bar -->
+    <header class="pixel-topbar">
+      <button type="button" id="brand-home-btn" class="pixel-brand">
+        <span class="leaf-pixel" aria-hidden="true"></span>
+        <span>SUGARWISE</span>
+      </button>
+
+      <div class="topbar-meta">
+        <span id="current-date" class="pixel-pill"></span>
+        <nav id="subpage-nav" class="subpage-nav hidden" aria-label="Pages">
+          <button type="button" class="mini-pixel-btn" data-go="home">Home</button>
+          <button type="button" class="mini-pixel-btn" data-go="tracker">Track Sugar</button>
+          <button type="button" class="mini-pixel-btn" data-go="journals">Journals</button>
+          <button type="button" class="mini-pixel-btn" data-go="about">About</button>
+        </nav>
       </div>
-      <p id="current-date" class="date-label"></p>
     </header>
 
-    <main class="three-col-grid">
-      <!-- KOLOM 1 (UTAMA): Track Your Sugar -->
-      <section class="card col-main">
-        <div class="col-header">
-          <span class="badge-main">Fitur Utama</span>
+    <!-- PAGE 1: HOME HUB (3 BUTTONS + SPILLING PIXEL DRINKS AT TOP) -->
+    <section id="page-home" class="page active">
+      <div class="pixel-banner">
+        <p class="pixel-tag">NATURE PIXEL QUEST • GRADUAL HABIT</p>
+        <h1 class="pixel-title">STEP DOWN SUGAR, LEVEL UP YOUR DAY</h1>
+        <p class="pixel-lead">
+          Gradual sugar reduction helps you adapt without harsh sudden cuts. Pick one of the three paths below to enter its page.
+        </p>
+
+        <div class="hud-strip">
+          <div class="hud-box">
+            <span>TODAY INTAKE</span>
+            <strong id="hud-total">0g</strong>
+          </div>
+          <div class="hud-box">
+            <span>DAILY GOAL</span>
+            <strong id="hud-target">30g</strong>
+          </div>
+          <div class="hud-box">
+            <span>LEFT TODAY</span>
+            <strong id="hud-left">30g</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Main Navigation Buttons with Spilling Drink Pixel Art Above Each -->
+      <div class="three-paths-grid">
+        <!-- Button 1 -->
+        <button type="button" class="path-card" data-go="tracker">
+          <div class="spill-stage" aria-hidden="true">
+            <canvas id="spill-canvas-1" class="spill-canvas" width="240" height="72"></canvas>
+            <div class="cup-sprite cup-coffee">
+              <div class="cup-rim"></div>
+              <div class="cup-liquid"></div>
+            </div>
+          </div>
+          <span class="path-code">STAGE 01</span>
+          <h2>Track Your Sugar</h2>
+          <p>Visualize your drink, pick 0%–100% sugar, and walk the daily pixel road map.</p>
+          <span class="path-enter">&#9654; ENTER PAGE</span>
+        </button>
+
+        <!-- Button 2 -->
+        <button type="button" class="path-card" data-go="journals">
+          <div class="spill-stage" aria-hidden="true">
+            <canvas id="spill-canvas-2" class="spill-canvas" width="240" height="72"></canvas>
+            <div class="cup-sprite cup-tea">
+              <div class="cup-rim"></div>
+              <div class="cup-liquid"></div>
+            </div>
+          </div>
+          <span class="path-code">STAGE 02</span>
+          <h2>Health Journals &amp; Guidance</h2>
+          <p>Read study notes in pixel pop-ups, gradual tips, and add your own journal logs.</p>
+          <span class="path-enter">&#9654; ENTER PAGE</span>
+        </button>
+
+        <!-- Button 3 -->
+        <button type="button" class="path-card" data-go="about">
+          <div class="spill-stage" aria-hidden="true">
+            <canvas id="spill-canvas-3" class="spill-canvas" width="240" height="72"></canvas>
+            <div class="cup-sprite cup-boba">
+              <div class="cup-rim"></div>
+              <div class="cup-liquid"></div>
+            </div>
+          </div>
+          <span class="path-code">STAGE 03</span>
+          <h2>About This Web</h2>
+          <p>See why gradual sugar tracking was built, how estimates work, and general notes.</p>
+          <span class="path-enter">&#9654; ENTER PAGE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: TRACK YOUR SUGAR (DRINK VISUALIZER + NATURE ROAD MAP DAILY PROGRESS) -->
+    <section id="page-tracker" class="page">
+      <div class="page-header">
+        <button type="button" class="pixel-back" data-go="home">&larr; 3 BUTTONS</button>
+        <div>
+          <span class="pixel-tag">PAGE 01 • DRINK LAB &amp; DAILY ROAD MAP</span>
           <h2>Track Your Sugar</h2>
         </div>
+      </div>
 
-        <!-- Ringkasan Target & Progress -->
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-label">Target Hari Ini</span>
-            <div class="target-row">
-              <strong id="target-display">30 g</strong>
-              <button type="button" id="edit-target-btn" class="btn-small">Ubah</button>
+      <div class="tracker-grid">
+        <!-- Left: Drink Visualizer & Logger -->
+        <div class="pixel-box">
+          <h3 class="box-title">DRINK VISUALIZER &amp; LOG</h3>
+
+          <!-- Pixel Drink Visualizer Stage -->
+          <div class="drink-screen">
+            <div id="drink-art" class="drink-art variant-coffee" aria-hidden="true">
+              <div class="pixel-ice"></div>
+              <div class="pixel-boba-dots"></div>
+              <div id="drink-fill-layer" class="drink-fill-layer"></div>
+              <div class="drink-highlight"></div>
             </div>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Total Terkonsumsi</span>
-            <strong id="total-display">0 g</strong>
-          </div>
-          <div class="stat-box">
-            <span class="stat-label">Sisa Kuota</span>
-            <strong id="remaining-display">30 g</strong>
-          </div>
-        </div>
 
-        <div class="progress-wrapper">
-          <div class="progress-bar-bg">
-            <div id="progress-fill" class="progress-bar-fill"></div>
-          </div>
-          <span id="status-badge" class="status-badge status-safe">Aman</span>
-        </div>
-
-        <p id="live-tip" class="live-tip">
-          Mulai catat minuman pertamamu hari ini untuk melihat saran harian.
-        </p>
-
-        <hr class="divider" />
-
-        <!-- Mode Input: Preset vs Manual -->
-        <div class="mode-switch" role="tablist">
-          <button type="button" id="mode-preset-btn" class="mode-btn active">Minuman Preset</button>
-          <button type="button" id="mode-manual-btn" class="mode-btn">Input Manual</button>
-        </div>
-
-        <!-- Form Mode Preset -->
-        <form id="preset-form" class="input-form">
-          <div class="form-group">
-            <label for="drink-select">Pilih Minuman</label>
-            <select id="drink-select"></select>
-          </div>
-
-          <div class="form-group">
-            <label>Level Gula (%)</label>
-            <div class="sugar-levels" id="sugar-levels">
-              <button type="button" class="level-btn" data-level="0">0%</button>
-              <button type="button" class="level-btn" data-level="30">30%</button>
-              <button type="button" class="level-btn active" data-level="50">50%</button>
-              <button type="button" class="level-btn" data-level="70">70%</button>
-              <button type="button" class="level-btn" data-level="100">100%</button>
+            <div class="drink-readout">
+              <span class="mini-label">SELECTED DRINK</span>
+              <strong id="vis-drink-name">Iced Brown Sugar Latte</strong>
+              <div class="readout-metrics">
+                <div>
+                  <span>SUGAR</span>
+                  <strong id="vis-grams">12 g</strong>
+                </div>
+                <div>
+                  <span>VS 100%</span>
+                  <strong id="vis-saved">-12 g</strong>
+                </div>
+              </div>
             </div>
           </div>
 
-          <p class="preview-text">
-            Estimasi: <strong id="preview-grams">0</strong> gram gula
+          <div class="mode-switch">
+            <button type="button" id="btn-mode-preset" class="mode-btn active">Preset Drinks</button>
+            <button type="button" id="btn-mode-custom" class="mode-btn">Custom Sugar</button>
+          </div>
+
+          <form id="preset-drink-form" class="pixel-form">
+            <div class="field-group">
+              <label for="drink-variety">DRINK VARIATION</label>
+              <select id="drink-variety"></select>
+            </div>
+
+            <div class="field-group">
+              <label>SUGAR LEVEL</label>
+              <div id="sugar-pct-group" class="pct-row">
+                <button type="button" class="pct-btn" data-pct="0">0%</button>
+                <button type="button" class="pct-btn" data-pct="30">30%</button>
+                <button type="button" class="pct-btn active" data-pct="50">50%</button>
+                <button type="button" class="pct-btn" data-pct="70">70%</button>
+                <button type="button" class="pct-btn" data-pct="100">100%</button>
+              </div>
+            </div>
+
+            <button type="submit" class="pixel-action-btn">+ ADD TO DAILY LOG</button>
+          </form>
+
+          <form id="custom-drink-form" class="pixel-form hidden">
+            <div class="field-group">
+              <label for="custom-drink-title">DRINK NAME</label>
+              <input
+                type="text"
+                id="custom-drink-title"
+                placeholder="e.g. Iced Matcha or Fruit Juice"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label for="custom-drink-grams">ESTIMATED SUGAR (GRAMS)</label>
+              <input
+                type="number"
+                id="custom-drink-grams"
+                min="0"
+                max="300"
+                step="0.5"
+                placeholder="e.g. 15"
+                required
+              />
+            </div>
+            <button type="submit" class="pixel-action-btn">+ ADD CUSTOM DRINK</button>
+          </form>
+
+          <div class="log-section">
+            <div class="log-head">
+              <h4>TODAY'S LOG</h4>
+              <button type="button" id="edit-goal-btn" class="tiny-pixel-btn">Goal: <span id="goal-label">30g</span></button>
+            </div>
+            <ul id="drink-log-list" class="pixel-log-list"></ul>
+          </div>
+        </div>
+
+        <!-- Right: Nature Pixel Road Map (Inspired by 2nd Reference Image) -->
+        <div class="pixel-box roadmap-box">
+          <div class="roadmap-top-bar">
+            <div>
+              <h3 class="box-title">DAILY SUGAR ROAD MAP</h3>
+              <p id="roadmap-status-text" class="roadmap-sub">START at the bottom, reach the TROPHY at the top!</p>
+            </div>
+            <span id="roadmap-badge" class="pixel-status ok">SAFE</span>
+          </div>
+
+          <div class="nature-road-map" aria-label="Daily progress road map">
+            <!-- Pixel Nature Scenery -->
+            <span class="px-tree tree-left-1" aria-hidden="true"></span>
+            <span class="px-tree tree-right-1" aria-hidden="true"></span>
+            <span class="px-flower flower-left-1" aria-hidden="true"></span>
+            <span class="px-flower flower-right-2" aria-hidden="true"></span>
+            <span class="px-shroom shroom-top" aria-hidden="true"></span>
+
+            <!-- Winding Road SVG Pixel-Styled -->
+            <svg class="road-svg" viewBox="0 0 320 420" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 80 392 C 250 375, 255 305, 160 275 C 65 245, 70 175, 175 145 C 255 122, 245 65, 225 46"
+                fill="none"
+                stroke="#2c3539"
+                stroke-width="34"
+                stroke-linecap="round"
+              />
+              <path
+                id="road-progress-path"
+                d="M 80 392 C 250 375, 255 305, 160 275 C 65 245, 70 175, 175 145 C 255 122, 245 65, 225 46"
+                fill="none"
+                stroke="#65a30d"
+                stroke-width="20"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 80 392 C 250 375, 255 305, 160 275 C 65 245, 70 175, 175 145 C 255 122, 245 65, 225 46"
+                fill="none"
+                stroke="#f8fafc"
+                stroke-width="4"
+                stroke-dasharray="8 10"
+              />
+            </svg>
+
+            <!-- Trophy at Top -->
+            <div class="road-trophy" title="Daily Goal Milestone">
+              <div class="trophy-icon" aria-hidden="true"></div>
+              <span>GOAL <strong id="map-goal-val">30g</strong></span>
+            </div>
+
+            <!-- Checkpoints -->
+            <div class="map-node node-1" data-milestone="25">
+              <span class="pin-dot"></span>
+              <div class="node-card">
+                <strong>25%</strong>
+                <small id="cp-25-g">7.5g</small>
+              </div>
+            </div>
+
+            <div class="map-node node-2" data-milestone="50">
+              <span class="pin-dot"></span>
+              <div class="node-card">
+                <strong>50%</strong>
+                <small id="cp-50-g">15g</small>
+              </div>
+            </div>
+
+            <div class="map-node node-3" data-milestone="80">
+              <span class="pin-dot"></span>
+              <div class="node-card">
+                <strong>80%</strong>
+                <small id="cp-80-g">24g</small>
+              </div>
+            </div>
+
+            <div class="map-node node-4" data-milestone="100">
+              <span class="pin-dot"></span>
+              <div class="node-card">
+                <strong>100%</strong>
+                <small id="cp-100-g">30g</small>
+              </div>
+            </div>
+
+            <!-- Player Walker along the Road -->
+            <div id="road-walker" class="road-walker" style="left: 25%; top: 90%;">
+              <div class="walker-sprite" aria-hidden="true"></div>
+              <span id="walker-tag" class="walker-tag">0g</span>
+            </div>
+
+            <!-- START Sign & Pixel Brick Base -->
+            <div class="road-start-badge">START</div>
+            <div class="pixel-brick-floor" aria-hidden="true"></div>
+          </div>
+
+          <p id="roadmap-tip" class="roadmap-tip-box">
+            Tip: Lowering sweetness from 100% to 50% keeps you walking steady along the trail.
           </p>
+        </div>
+      </div>
+    </section>
 
-          <button type="submit" class="btn-primary">+ Tambah ke Catatan</button>
-        </form>
+    <!-- PAGE 3: HEALTH JOURNALS & GUIDANCE (CARDS + POP-UP MODAL + ADD JOURNAL FORM) -->
+    <section id="page-journals" class="page">
+      <div class="page-header">
+        <button type="button" class="pixel-back" data-go="home">&larr; 3 BUTTONS</button>
+        <div>
+          <span class="pixel-tag">PAGE 02 • RESEARCH &amp; GRADUAL TIPS</span>
+          <h2>Health Journals &amp; Guidance</h2>
+        </div>
+      </div>
 
-        <!-- Form Mode Manual -->
-        <form id="manual-form" class="input-form hidden">
-          <div class="form-group">
-            <label for="manual-name">Nama Minuman / Item</label>
-            <input
-              type="text"
-              id="manual-name"
-              placeholder="Contoh: Jus Mangga atau Susu Kotak"
-              required
-            />
+      <div class="journals-grid">
+        <div class="pixel-box">
+          <div class="journals-toolbar">
+            <h3 class="box-title">JOURNAL CARDS (CLICK TO OPEN POP-UP)</h3>
+            <div class="filter-row">
+              <button type="button" class="filter-chip active" data-jfilter="all">All</button>
+              <button type="button" class="filter-chip" data-jfilter="research">Journals</button>
+              <button type="button" class="filter-chip" data-jfilter="guidance">Guidance</button>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="manual-grams">Perkiraan Gula (gram)</label>
-            <input
-              type="number"
-              id="manual-grams"
-              min="0"
-              max="300"
-              step="0.5"
-              placeholder="Contoh: 15"
-              required
-            />
-          </div>
-
-          <button type="submit" class="btn-primary">+ Tambah Manual ke Catatan</button>
-        </form>
-
-        <hr class="divider" />
-
-        <!-- Riwayat Hari Ini -->
-        <div class="log-section">
-          <h3>Catatan Minuman Hari Ini</h3>
-          <ul id="log-list" class="log-list"></ul>
-        </div>
-      </section>
-
-      <!-- KOLOM 2: Jurnal Kesehatan & Anjuran -->
-      <aside class="card col-side">
-        <div class="col-header">
-          <span class="badge-side">Edukasi</span>
-          <h2>Jurnal Kesehatan &amp; Anjuran</h2>
+          <div id="journal-list" class="journal-list"></div>
         </div>
 
-        <div class="side-block">
-          <h3>Poin Kesehatan Terkait Gula</h3>
-          <ul class="info-list">
-            <li>
-              <strong>Lonjakan energi sesaat:</strong> Minuman tinggi gula tambahan memicu kenaikan gula darah cepat yang sering diikuti rasa lemas setelahnya.
-            </li>
-            <li>
-              <strong>Gula tersembunyi:</strong> Banyak minuman manis mengandung gula cukup tinggi tanpa angka pasti tertera saat dipesan.
-            </li>
-            <li>
-              <strong>Kebiasaan berulang:</strong> Konsumsi gula berlebih yang terjadi hampir tiap hari lebih berdampak dibanding sesekali.
-            </li>
-          </ul>
+        <div class="pixel-box">
+          <h3 class="box-title">ADD JOURNAL ENTRY</h3>
+          <form id="add-journal-form" class="pixel-form">
+            <div class="field-group">
+              <label for="j-cat">TYPE</label>
+              <select id="j-cat">
+                <option value="research">Journal Reference</option>
+                <option value="guidance">Gradual Guidance</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="j-title">TITLE</label>
+              <input
+                type="text"
+                id="j-title"
+                placeholder="e.g. Gradual Beverage Sugar Reduction"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="j-source">JOURNAL / SOURCE NAME</label>
+              <input
+                type="text"
+                id="j-source"
+                placeholder="e.g. Public Health / WHO Note"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="j-url">JOURNAL LINK (OPTIONAL)</label>
+              <input
+                type="url"
+                id="j-url"
+                placeholder="https://..."
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="j-step">GRADUAL STEP TO TRY</label>
+              <input
+                type="text"
+                id="j-step"
+                placeholder="e.g. Drop from 70% to 50% this week"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="j-summary">KEY TAKEAWAY</label>
+              <textarea
+                id="j-summary"
+                rows="3"
+                placeholder="Write a short summary from the journal or your note..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="pixel-action-btn">+ SAVE JOURNAL</button>
+          </form>
         </div>
+      </div>
+    </section>
 
-        <div class="side-block highlight-box">
-          <h3>Anjuran Pengurangan Bertahap</h3>
-          <ul class="info-list">
-            <li>Turunkan level gula secara bertahap (misalnya dari 100% ke 70% atau 50% dulu).</li>
-            <li>Fokus memantau atau mengurangi satu minuman manis utama per hari.</li>
-            <li>Biasakan minum air putih terlebih dahulu sebelum memesan minuman manis.</li>
-          </ul>
-        </div>
-
-        <p class="side-note">
-          *Ringkasan edukatif umum. Kamu bisa menambahkan catatan jurnal atau referensi artikel pilihanmu di bagian ini.
-        </p>
-      </aside>
-
-      <!-- KOLOM 3: About This Web -->
-      <aside class="card col-side">
-        <div class="col-header">
-          <span class="badge-side">Tentang Proyek</span>
+    <!-- PAGE 4: ABOUT THIS WEB -->
+    <section id="page-about" class="page">
+      <div class="page-header">
+        <button type="button" class="pixel-back" data-go="home">&larr; 3 BUTTONS</button>
+        <div>
+          <span class="pixel-tag">PAGE 03 • PROJECT INFO</span>
           <h2>About This Web</h2>
         </div>
+      </div>
 
-        <div class="side-block">
-          <h3>Tujuan Web Ini Dibuat</h3>
-          <p>
-            Web ini dibuat untuk membantu pengguna membangun kebiasaan mengurangi konsumsi gula harian secara bertahap—tanpa tekanan <em>cut sugar</em> mendadak yang sering sulit dipertahankan.
+      <div class="about-cards-grid">
+        <article class="pixel-box">
+          <h3 class="box-title">WHY GRADUAL SUGAR TRACKING?</h3>
+          <p class="about-copy">
+            Cutting sweet drinks all at once can trigger strong cravings and quick dropouts. SugarWise focuses on gentle, step-by-step awareness so reducing sugar feels realistic in daily life.
           </p>
-        </div>
+        </article>
 
-        <div class="side-block">
-          <h3>Cara Kerja Estimasi</h3>
-          <p>
-            Untuk minuman <em>preset</em>, estimasi dihitung dari gula standar (100%) dikali persentase pilihanmu. Kamu juga bisa memasukkan nama minuman dan gram gula secara manual.
+        <article class="pixel-box">
+          <h3 class="box-title">HOW ESTIMATES WORK</h3>
+          <p class="about-copy">
+            Preset drinks use estimated baseline sugar values at 100%, scaled by your selected sweetness level (0%, 30%, 50%, 70%, or 100%). You can also type custom gram values from nutrition labels.
           </p>
-        </div>
+        </article>
 
-        <div class="side-block muted-box">
-          <h3>Catatan Panduan Umum</h3>
-          <p>
-            Angka gram gula di web ini merupakan <strong>estimasi rata-rata</strong> untuk panduan edukasi dan refleksi kebiasaan sehari-hari, bukan ukuran pasti laboratorium atau saran medis khusus.
+        <article class="pixel-box">
+          <h3 class="box-title">WHO THIS IS FOR</h3>
+          <p class="about-copy">
+            Created as an interactive habit tool for students and everyday users who want a friendly, visual way to pace sweet drink intake without guilt.
           </p>
-        </div>
-      </aside>
-    </main>
+        </article>
+
+        <article class="pixel-box about-warn-box">
+          <h3 class="box-title">GENERAL DISCLAIMER</h3>
+          <p class="about-copy">
+            All sugar counts, road map milestones, and notes in this web app are general educational estimates—not medical advice or lab measurements. Please consult a healthcare professional for personal medical or dietary needs.
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- JOURNAL POP-UP MODAL -->
+  <div id="journal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-j-title">
+    <div class="modal-pixel-card">
+      <div class="modal-top">
+        <span id="modal-j-badge" class="pixel-badge">JOURNAL</span>
+        <button type="button" id="close-journal-modal" class="modal-close-btn" aria-label="Close pop-up">X</button>
+      </div>
+
+      <h3 id="modal-j-title" class="modal-title">Journal Title</h3>
+      <p id="modal-j-source" class="modal-source">Source</p>
+
+      <div class="modal-block">
+        <strong>KEY TAKEAWAY</strong>
+        <p id="modal-j-summary"></p>
+      </div>
+
+      <div class="modal-block modal-step-box">
+        <strong>GRADUAL ACTION STEP</strong>
+        <p id="modal-j-step"></p>
+      </div>
+
+      <div class="modal-footer-actions">
+        <a id="modal-j-link" href="#" target="_blank" rel="noopener noreferrer" class="pixel-link-btn hidden">
+          OPEN JOURNAL LINK &#8599;
+        </a>
+        <span id="modal-j-nolink" class="no-link-note">Saved as local study note</span>
+        <button type="button" id="modal-done-btn" class="mini-pixel-btn">CLOSE</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
