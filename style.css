@@ -1,0 +1,412 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f3f7f6;
+  color: #1e293b;
+  line-height: 1.55;
+  padding: 24px 16px;
+}
+
+.page-wrapper {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.top-header h1 {
+  font-size: 1.85rem;
+  color: #0f766e;
+}
+
+.subtitle {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.date-label {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Tata Letak 3 Kolom */
+.three-col-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.col-header {
+  margin-bottom: 14px;
+}
+
+.col-header h2 {
+  font-size: 1.25rem;
+  color: #0f172a;
+  margin-top: 6px;
+}
+
+.badge-main {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #ccfbf1;
+  color: #0f766e;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge-side {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Ringkasan & Progress */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.stat-box strong {
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.btn-small {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  height: 11px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #0d9488;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.status-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-safe { background: #ccfbf1; color: #0f766e; }
+.status-warn { background: #fef3c7; color: #b45309; }
+.status-over { background: #fee2e2; color: #b91c1c; }
+
+.live-tip {
+  font-size: 0.86rem;
+  color: #334155;
+  background: #f8fafc;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #0d9488;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 16px 0;
+}
+
+/* Switch Preset vs Manual */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.mode-btn {
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.hidden {
+  display: none;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.sugar-levels {
+  display: flex;
+  gap: 6px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 7px 4px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.level-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  font-weight: 600;
+}
+
+.preview-text {
+  font-size: 0.88rem;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #115e59;
+}
+
+/* Riwayat */
+.log-section h3 {
+  font-size: 1rem;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.log-list {
+  list-style: none;
+}
+
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.log-meta {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.log-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.btn-delete {
+  background: none;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.empty-state {
+  font-size: 0.86rem;
+  color: #64748b;
+  padding: 6px 0;
+}
+
+/* Kolom Pendukung */
+.side-block {
+  margin-bottom: 14px;
+}
+
+.side-block h3 {
+  font-size: 0.96rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.side-block p {
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.info-list {
+  padding-left: 18px;
+  font-size: 0.87rem;
+  color: #334155;
+}
+
+.info-list li {
+  margin-bottom: 7px;
+}
+
+.highlight-box {
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.muted-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.side-note {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* Responsif untuk Tablet & HP */
+@media (max-width: 1024px) {
+  .three-col-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .col-main {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .three-col-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-main {
+    grid-column: auto;
+  }
+}
