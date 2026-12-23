@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelacak Gula Harian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-header">
+      <div>
+        <h1>Pelacak Gula Harian</h1>
+        <p class="subtitle">Kurangi konsumsi gula secara bertahap tanpa tekanan mendadak.</p>
+      </div>
+      <p id="current-date" class="date-label"></p>
+    </header>
+
+    <main class="three-col-grid">
+      <!-- KOLOM 1 (UTAMA): Track Your Sugar -->
+      <section class="card col-main">
+        <div class="col-header">
+          <span class="badge-main">Fitur Utama</span>
+          <h2>Track Your Sugar</h2>
+        </div>
+
+        <!-- Ringkasan Target & Progress -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Target Hari Ini</span>
+            <div class="target-row">
+              <strong id="target-display">30 g</strong>
+              <button type="button" id="edit-target-btn" class="btn-small">Ubah</button>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Terkonsumsi</span>
+            <strong id="total-display">0 g</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Sisa Kuota</span>
+            <strong id="remaining-display">30 g</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-bar-bg">
+            <div id="progress-fill" class="progress-bar-fill"></div>
+          </div>
+          <span id="status-badge" class="status-badge status-safe">Aman</span>
+        </div>
+
+        <p id="live-tip" class="live-tip">
+          Mulai catat minuman pertamamu hari ini untuk melihat saran harian.
+        </p>
+
+        <hr class="divider" />
+
+        <!-- Mode Input: Preset vs Manual -->
+        <div class="mode-switch" role="tablist">
+          <button type="button" id="mode-preset-btn" class="mode-btn active">Minuman Preset</button>
+          <button type="button" id="mode-manual-btn" class="mode-btn">Input Manual</button>
+        </div>
+
+        <!-- Form Mode Preset -->
+        <form id="preset-form" class="input-form">
+          <div class="form-group">
+            <label for="drink-select">Pilih Minuman</label>
+            <select id="drink-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label>Level Gula (%)</label>
+            <div class="sugar-levels" id="sugar-levels">
+              <button type="button" class="level-btn" data-level="0">0%</button>
+              <button type="button" class="level-btn" data-level="30">30%</button>
+              <button type="button" class="level-btn active" data-level="50">50%</button>
+              <button type="button" class="level-btn" data-level="70">70%</button>
+              <button type="button" class="level-btn" data-level="100">100%</button>
+            </div>
+          </div>
+
+          <p class="preview-text">
+            Estimasi: <strong id="preview-grams">0</strong> gram gula
+          </p>
+
+          <button type="submit" class="btn-primary">+ Tambah ke Catatan</button>
+        </form>
+
+        <!-- Form Mode Manual -->
+        <form id="manual-form" class="input-form hidden">
+          <div class="form-group">
+            <label for="manual-name">Nama Minuman / Item</label>
+            <input
+              type="text"
+              id="manual-name"
+              placeholder="Contoh: Jus Mangga atau Susu Kotak"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-grams">Perkiraan Gula (gram)</label>
+            <input
+              type="number"
+              id="manual-grams"
+              min="0"
+              max="300"
+              step="0.5"
+              placeholder="Contoh: 15"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">+ Tambah Manual ke Catatan</button>
+        </form>
+
+        <hr class="divider" />
+
+        <!-- Riwayat Hari Ini -->
+        <div class="log-section">
+          <h3>Catatan Minuman Hari Ini</h3>
+          <ul id="log-list" class="log-list"></ul>
+        </div>
+      </section>
+
+      <!-- KOLOM 2: Jurnal Kesehatan & Anjuran -->
+      <aside class="card col-side">
+        <div class="col-header">
+          <span class="badge-side">Edukasi</span>
+          <h2>Jurnal Kesehatan &amp; Anjuran</h2>
+        </div>
+
+        <div class="side-block">
+          <h3>Poin Kesehatan Terkait Gula</h3>
+          <ul class="info-list">
+            <li>
+              <strong>Lonjakan energi sesaat:</strong> Minuman tinggi gula tambahan memicu kenaikan gula darah cepat yang sering diikuti rasa lemas setelahnya.
+            </li>
+            <li>
+              <strong>Gula tersembunyi:</strong> Banyak minuman manis mengandung gula cukup tinggi tanpa angka pasti tertera saat dipesan.
+            </li>
+            <li>
+              <strong>Kebiasaan berulang:</strong> Konsumsi gula berlebih yang terjadi hampir tiap hari lebih berdampak dibanding sesekali.
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-block highlight-box">
+          <h3>Anjuran Pengurangan Bertahap</h3>
+          <ul class="info-list">
+            <li>Turunkan level gula secara bertahap (misalnya dari 100% ke 70% atau 50% dulu).</li>
+            <li>Fokus memantau atau mengurangi satu minuman manis utama per hari.</li>
+            <li>Biasakan minum air putih terlebih dahulu sebelum memesan minuman manis.</li>
+          </ul>
+        </div>
+
+        <p class="side-note">
+          *Ringkasan edukatif umum. Kamu bisa menambahkan catatan jurnal atau referensi artikel pilihanmu di bagian ini.
+        </p>
+      </aside>
+
+      <!-- KOLOM 3: About This Web -->
+      <aside class="card col-side">
+        <div class="col-header">
+          <span class="badge-side">Tentang Proyek</span>
+          <h2>About This Web</h2>
+        </div>
+
+        <div class="side-block">
+          <h3>Tujuan Web Ini Dibuat</h3>
+          <p>
+            Web ini dibuat untuk membantu pengguna membangun kebiasaan mengurangi konsumsi gula harian secara bertahap—tanpa tekanan <em>cut sugar</em> mendadak yang sering sulit dipertahankan.
+          </p>
+        </div>
+
+        <div class="side-block">
+          <h3>Cara Kerja Estimasi</h3>
+          <p>
+            Untuk minuman <em>preset</em>, estimasi dihitung dari gula standar (100%) dikali persentase pilihanmu. Kamu juga bisa memasukkan nama minuman dan gram gula secara manual.
+          </p>
+        </div>
+
+        <div class="side-block muted-box">
+          <h3>Catatan Panduan Umum</h3>
+          <p>
+            Angka gram gula di web ini merupakan <strong>estimasi rata-rata</strong> untuk panduan edukasi dan refleksi kebiasaan sehari-hari, bukan ukuran pasti laboratorium atau saran medis khusus.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
